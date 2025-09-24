@@ -5,6 +5,37 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kingfisher Airlines Revival Website</title>
+    
+    <!-- PWA and Fullscreen Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kingfisher 2.0">
+    <meta name="theme-color" content="#dc2626">
+    <meta name="msapplication-navbutton-color" content="#dc2626">
+    <meta name="application-name" content="Kingfisher Airlines">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Fullscreen API Script -->
+    <script>
+      // Auto-enter fullscreen on load (requires user interaction first)
+      window.addEventListener('load', function() {
+        // For mobile browsers - request fullscreen after user interaction
+        document.addEventListener('click', function requestFullscreen() {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else if (document.documentElement.webkitRequestFullscreen) {
+            document.documentElement.webkitRequestFullscreen();
+          } else if (document.documentElement.msRequestFullscreen) {
+            document.documentElement.msRequestFullscreen();
+          }
+          // Remove event listener after first click
+          document.removeEventListener('click', requestFullscreen);
+        }, { once: true });
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
