@@ -32,7 +32,7 @@ function App() {
   });
 
   const mockUser: User = {
-    name: 'Rajesh Kumar',
+    name: 'Vedant',
     loyaltyTier: 'Gold',
     points: 12500,
     flightsCompleted: 8,
@@ -68,11 +68,10 @@ function App() {
         onClick(id);
         setMobileMenuOpen(false);
       }}
-      className={`flex items-center gap-2 md:gap-3 px-3 md:px-6 py-3 md:py-4 text-xs md:text-sm font-bold uppercase tracking-wider border-2 transition-all duration-200 w-full md:w-auto ${
-        isActive
-          ? 'bg-red-600 text-white border-red-600 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.8)]'
-          : 'bg-white text-black border-black hover:bg-red-600 hover:text-white hover:border-red-600 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.4)]'
-      }`}
+      className={`flex items-center gap-2 md:gap-3 px-3 md:px-6 py-3 md:py-4 text-xs md:text-sm font-bold uppercase tracking-wider border-2 transition-all duration-200 w-full md:w-auto ${isActive
+        ? 'bg-red-600 text-white border-red-600 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.8)]'
+        : 'bg-white text-black border-black hover:bg-red-600 hover:text-white hover:border-red-600 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.4)]'
+        }`}
     >
       <Icon size={16} className="md:w-[18px] md:h-[18px]" />
       {label}
@@ -117,57 +116,57 @@ function App() {
     <div className="space-y-6 md:space-y-8">
       <div className="bg-white border-4 border-black p-4 md:p-8 shadow-[8px_8px_0px_0px_rgba(220,38,38,0.8)]">
         <h2 className="text-2xl md:text-4xl font-black mb-6 md:mb-8 text-red-600 uppercase tracking-wider">Flight Search</h2>
-        
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-4 ultrawide:grid-cols-6 gap-4 md:gap-6 mb-6 md:mb-8">
           <div className="space-y-2">
             <label className="text-xs md:text-sm font-black uppercase tracking-wider">FROM</label>
             <div className="relative">
               <MapPin className="absolute left-3 top-3 text-red-600" size={20} />
-              <input 
-                type="text" 
+              <input
+                type="text"
                 placeholder="Delhi"
                 className="w-full pl-12 pr-4 py-3 border-4 border-black font-bold text-sm md:text-lg shadow-[3px_3px_0px_0px_rgba(0,0,0,0.4)]"
                 value={searchParams.from}
-                onChange={(e) => setSearchParams({...searchParams, from: e.target.value})}
+                onChange={(e) => setSearchParams({ ...searchParams, from: e.target.value })}
               />
             </div>
           </div>
-          
+
           <div className="space-y-2">
             <label className="text-xs md:text-sm font-black uppercase tracking-wider">TO</label>
             <div className="relative">
               <MapPin className="absolute left-3 top-3 text-red-600" size={20} />
-              <input 
-                type="text" 
+              <input
+                type="text"
                 placeholder="Mumbai"
                 className="w-full pl-12 pr-4 py-3 border-4 border-black font-bold text-sm md:text-lg shadow-[3px_3px_0px_0px_rgba(0,0,0,0.4)]"
                 value={searchParams.to}
-                onChange={(e) => setSearchParams({...searchParams, to: e.target.value})}
+                onChange={(e) => setSearchParams({ ...searchParams, to: e.target.value })}
               />
             </div>
           </div>
-          
+
           <div className="space-y-2">
             <label className="text-xs md:text-sm font-black uppercase tracking-wider">DEPARTURE</label>
             <div className="relative">
               <Calendar className="absolute left-3 top-3 text-red-600" size={20} />
-              <input 
-                type="date" 
+              <input
+                type="date"
                 className="w-full pl-12 pr-4 py-3 border-4 border-black font-bold text-sm md:text-lg shadow-[3px_3px_0px_0px_rgba(0,0,0,0.4)]"
                 value={searchParams.departure}
-                onChange={(e) => setSearchParams({...searchParams, departure: e.target.value})}
+                onChange={(e) => setSearchParams({ ...searchParams, departure: e.target.value })}
               />
             </div>
           </div>
-          
+
           <div className="space-y-2">
             <label className="text-xs md:text-sm font-black uppercase tracking-wider">PASSENGERS</label>
             <div className="relative">
               <Users className="absolute left-3 top-3 text-red-600" size={20} />
-              <select 
+              <select
                 className="w-full pl-12 pr-4 py-3 border-4 border-black font-bold text-sm md:text-lg shadow-[3px_3px_0px_0px_rgba(0,0,0,0.4)]"
                 value={searchParams.passengers}
-                onChange={(e) => setSearchParams({...searchParams, passengers: parseInt(e.target.value)})}
+                onChange={(e) => setSearchParams({ ...searchParams, passengers: parseInt(e.target.value) })}
               >
                 <option value={1}>1 Passenger</option>
                 <option value={2}>2 Passengers</option>
@@ -251,7 +250,7 @@ function App() {
     <div className="space-y-6 md:space-y-8">
       <div className="bg-white border-4 border-black p-4 md:p-8 shadow-[8px_8px_0px_0px_rgba(220,38,38,0.8)]">
         <h2 className="text-2xl md:text-4xl font-black mb-6 md:mb-8 text-red-600 uppercase tracking-wider">Rewards & Loyalty</h2>
-        
+
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8">
           <div className="space-y-4 md:space-y-6">
             <div className="bg-red-600 text-white p-4 md:p-6 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,0.8)]">
@@ -272,7 +271,7 @@ function App() {
                 {mockUser.flightsCompleted} / {mockUser.totalFlights} Flights to Next Reward
               </div>
               <div className="w-full bg-gray-300 h-4 md:h-6 border-2 border-black">
-                <div 
+                <div
                   className="bg-red-600 h-full transition-all duration-500"
                   style={{ width: `${(mockUser.flightsCompleted / mockUser.totalFlights) * 100}%` }}
                 ></div>
@@ -324,7 +323,7 @@ function App() {
     <div className="space-y-6 md:space-y-8">
       <div className="bg-white border-4 border-black p-4 md:p-8 shadow-[8px_8px_0px_0px_rgba(220,38,38,0.8)]">
         <h2 className="text-2xl md:text-4xl font-black mb-6 md:mb-8 text-red-600 uppercase tracking-wider">Deals & Packages</h2>
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 ultrawide:grid-cols-5 gap-4 md:gap-6">
           <div className="bg-red-600 text-white border-4 border-black p-4 md:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.8)]">
             <div className="text-xl md:text-2xl font-black mb-3">DIWALI SPECIAL</div>
@@ -400,7 +399,7 @@ function App() {
     <div className="space-y-6 md:space-y-8">
       <div className="bg-white border-4 border-black p-4 md:p-8 shadow-[8px_8px_0px_0px_rgba(220,38,38,0.8)]">
         <h2 className="text-2xl md:text-4xl font-black mb-6 md:mb-8 text-red-600 uppercase tracking-wider">Profile & Support</h2>
-        
+
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-8">
           <div className="space-y-4 md:space-y-6">
             <div className="bg-red-600 text-white border-4 border-black p-4 md:p-6 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.8)]">
@@ -516,16 +515,16 @@ function App() {
       {/* Header */}
       <header className="bg-red-600 text-white border-b-8 border-black">
         <div className="max-w-9xl mx-auto px-4 py-4 md:py-6">
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div className="flex items-center gap-2 md:gap-4 flex-shrink-0">
-              <img 
-                src="/Gemini_Generated_Image.png" 
-                alt="Kingfisher Airlines - Flop to Fab Revival" 
-                className="h-16 md:h-24 lg:h-32 w-auto"
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 md:gap-4 flex-shrink-0 flex-1 md:flex-initial">
+              <img
+                src="/Gemini_Generated_Image.png"
+                alt="Kingfisher Airlines - Flop to Fab Revival"
+                className="h-20 md:h-25 lg:h-42 w-auto"
               />
-              <div className="ml-2 md:ml-8">
-                <h1 className="text-2xl md:text-4xl lg:text-5xl ultrawide:text-6xl font-black uppercase tracking-wider">Kingfisher 2.0</h1>
-                <p className="text-sm md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-1 md:mt-2">by Vedant</p>
+              <div className="ml-1 md:ml-8">
+                <h1 className="text-lg md:text-4xl lg:text-5xl ultrawide:text-6xl font-black uppercase tracking-wider">Kingfisher Airlines 2.0</h1>
+                <p className="text-xs md:text-lg lg:text-xl font-bold uppercase tracking-wide mt-1 md:mt-2">by Vedant</p>
               </div>
             </div>
             <div className="hidden md:flex items-center gap-4 flex-shrink-0">
@@ -537,14 +536,14 @@ function App() {
                 <User className="text-red-600" size={24} />
               </div>
             </div>
-            {/* Mobile User Info */}
-            <div className="md:hidden flex items-center gap-2">
+            {/* Mobile User Info - Positioned to the right */}
+            <div className="md:hidden flex items-center gap-2 flex-shrink-0 ml-auto">
               <div className="text-right">
-                <div className="text-xs font-bold">Welcome,</div>
+                <div className="text-xs font-bold">Welcome Back,</div>
                 <div className="text-sm font-black">{mockUser.name}</div>
               </div>
               <div className="w-10 h-10 bg-white border-2 border-black flex items-center justify-center">
-                <User className="text-red-600" size={20} />
+                <User className="text-red-600" size={18} />
               </div>
             </div>
           </div>
@@ -597,7 +596,7 @@ function App() {
                 {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
             </div>
-            
+
             {mobileMenuOpen && (
               <div className="mt-4 space-y-2 bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(220,38,38,0.8)]">
                 <TabButton
